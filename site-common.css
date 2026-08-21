@@ -1,0 +1,77 @@
+.clinical-disclaimer {
+    max-width: 600px;
+    margin: 20px auto 110px;
+    padding: 18px 20px;
+    border: 2px solid #90a4ae;
+    border-radius: 16px;
+    background: #f7fafb;
+    color: #37474f;
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+.clinical-disclaimer h2 {
+    margin: 0 0 10px;
+    color: #263238;
+    font-size: 1.15rem;
+}
+
+.clinical-disclaimer p {
+    margin: 8px 0;
+}
+
+.clinical-disclaimer a {
+    color: #00695c;
+    font-weight: 700;
+}
+
+.field-help {
+    display: block;
+    margin-top: 6px;
+    color: #607d8b;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+input[type="number"],
+input[type="search"] {
+    width: 100%;
+    padding: 18px;
+    border: 2px solid #ccc;
+    border-radius: 15px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    font-weight: 700;
+}
+
+input[type="number"]:focus,
+input[type="search"]:focus {
+    border-color: var(--primary);
+    outline: 3px solid rgba(0, 144, 69, 0.2);
+}
+
+:focus-visible {
+    outline: 4px solid #005fcc !important;
+    outline-offset: 3px;
+}
+
+.kfre-scope-note {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fff8e1;
+    color: #6d4c41;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -2,13 +2,22 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Asisten Perawatan Ginjal Rumah Sakit Feng Yuan untuk edukasi CKD, diabetes, gagal jantung, keamanan obat, diet, dan konsultasi apoteker.">
+    <link rel="canonical" href="https://amanhung.github.io/kidney-care/id.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://amanhung.github.io/kidney-care/">
+    <link rel="alternate" hreflang="en" href="https://amanhung.github.io/kidney-care/en.html">
+    <link rel="alternate" hreflang="id" href="https://amanhung.github.io/kidney-care/id.html">
+    <link rel="alternate" hreflang="vi" href="https://amanhung.github.io/kidney-care/vn.html">
+    <link rel="alternate" hreflang="x-default" href="https://amanhung.github.io/kidney-care/">
     <title>Asisten Perawatan Ginjal</title>
+    <link rel="stylesheet" href="site-common.css">
+    <script defer src="accessibility.js"></script>
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
     <style>
         :root { --primary: #009045; --primary-dark: #007035; --accent: #F58220; --heart: #e91e63; --heart-light: #fce4ec; --bg: #fdfdfd; --white: #ffffff; --text: #222; --risk-g: #6bbd45; --risk-y: #ffd700; --risk-o: #f58220; --risk-r: #e03e2e; --nav-height: 85px; }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); margin: 0; padding: 0; padding-bottom: calc(var(--nav-height) + 20px); color: var(--text); font-size: 19px; line-height: 1.5; user-select: none; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); margin: 0; padding: 0; padding-bottom: calc(var(--nav-height) + 20px); color: var(--text); font-size: 19px; line-height: 1.5; user-select: text; }
         
         /* Header */
         header { 
@@ -177,9 +186,9 @@
                 <button onclick="clearUserData()" style="background:#f5f5f5; border:1px solid #ddd; color:#666; padding:6px 12px; border-radius:20px; font-weight:bold;">🗑️ Hapus Data</button>
             </div>
 
-            <div class="input-group"><label>1. Usia</label><div class="select-wrapper">
+            <div class="input-group"><label for="kfre-age">1. Rentang Usia</label><div class="select-wrapper">
                 <select id="kfre-age" onchange="updateAllRisks()"><option value="" disabled selected>Pilih Usia...</option><option value="20">20-29</option><option value="30">30-39</option><option value="40">40-49</option><option value="50">50-59</option><option value="60">60-69</option><option value="70">70-79</option><option value="80">80-89</option><option value="90">90+</option></select>
-            </div></div>
+            </div><span class="field-help">Pilih rentang terdekat untuk estimasi edukasi cepat.</span></div>
 
             <div class="input-group"><label>2. Jenis Kelamin</label>
                 <div class="option-group" id="group-sex">
@@ -189,20 +198,20 @@
                 <input type="hidden" id="kfre-sex" onchange="updateAllRisks()">
             </div>
             
-            <div class="input-group"><label>3. eGFR (Fungsi Ginjal)</label><div class="select-wrapper">
+            <div class="input-group"><label for="kfre-egfr">3. eGFR (Fungsi Ginjal)</label><div class="select-wrapper">
                 <select id="kfre-egfr" onchange="updateAllRisks()">
-                    <option value="" disabled selected>Pilih Rentang...</option>
-                    <option value="90">Normal (≥ 90)</option><option value="75">Tahap 2 (60-89)</option><option value="52">Tahap 3a (45-59)</option><option value="37">Tahap 3b (30-44)</option><option value="22">Tahap 4 (15-29)</option><option value="10">Tahap 5 (< 15)</option>
+                    <option value="" disabled selected>Pilih Rentang...</option><option value="90">Normal (≥ 90)</option><option value="75">Tahap 2 (60-89)</option><option value="52">Tahap 3a (45-59)</option><option value="37">Tahap 3b (30-44)</option><option value="22">Tahap 4 (15-29)</option><option value="10">Tahap 5 (&lt; 15)</option>
                 </select>
-            </div></div>
+            </div><span class="field-help">Pilih rentang pada hasil laboratorium terbaru.</span></div>
 
             <div class="input-group"><label>4. Protein Urine (UACR)</label>
                 <div class="option-group" id="group-uacr">
-                    <div class="option-btn active" onclick="setOption('kfre-uacr', '10', this)">Normal<br>&lt;30</div>
-                    <div class="option-btn" onclick="setOption('kfre-uacr', '150', this)">Mikro<br>30-300</div>
-                    <div class="option-btn" onclick="setOption('kfre-uacr', '500', this)">Makro<br>&gt;300</div>
+                    <div class="option-btn active" onclick="setOption('kfre-uacr', '10', this)">A1<br>&lt;30</div>
+                    <div class="option-btn" onclick="setOption('kfre-uacr', '150', this)">A2<br>30-299</div>
+                    <div class="option-btn" onclick="setOption('kfre-uacr', '500', this)">A3<br>≥300</div>
                 </div>
                 <input type="hidden" id="kfre-uacr" value="10" onchange="updateAllRisks()">
+                <span class="field-help">Pilih kategori A1, A2, atau A3 dari hasil laboratorium.</span>
             </div>
 
             <div class="input-group"><label>5. Diabetes (DM)</label>
@@ -250,13 +259,14 @@
                 </div>
 
                 <div id="kfre-result-box" style="background:#e1f5fe; border-radius:15px; padding:25px 15px; border:3px solid #b3e5fc; text-align:center; margin-top:25px; transition: all 0.3s;">
-                    <h3 id="kfre-result-title" style="margin:0 0 20px 0; color:#01579b; font-size:1.5rem; font-weight:900;">📅 Prediksi Risiko Cuci Darah</h3>
+                    <h3 id="kfre-result-title" style="margin:0 0 20px 0; color:#01579b; font-size:1.5rem; font-weight:900;">📅 Estimasi Edukasi Risiko Gagal Ginjal</h3>
                     <div style="display:flex; justify-content:space-around; margin-bottom:20px; align-items: flex-start;">
                         <div style="flex:1;"><span class="kfre-highlight-label">Risiko 2 Tahun</span><span id="res-2yr" class="kfre-highlight-value">--%</span></div>
                         <div style="width:2px; background:#ccc; opacity:0.5; height:60px; margin-top:10px;"></div>
                         <div style="flex:1;"><span class="kfre-highlight-label">Risiko 5 Tahun</span><span id="res-5yr" class="kfre-highlight-value">--%</span></div>
                     </div>
                     <div id="kfre-advice-box" style="background:white; padding:15px; border-radius:10px; text-align:left; font-size:1.1rem; line-height:1.6; border-left:6px solid #ccc; box-shadow:0 2px 5px rgba(0,0,0,0.05);">Memuat...</div>
+                    <p class="kfre-scope-note">KFRE hanya ditampilkan untuk CKD G3–G5 (eGFR &lt; 60). Hasil ini untuk edukasi dan diskusi, bukan pengganti penilaian klinis tervalidasi.</p>
                 </div>
                 <p style="color:#d32f2f; font-weight:900; text-align:center; margin-top: 20px;">👇 Hasil saran telah siap.<br>Cek tab di bawah.</p>
             </div>
@@ -334,6 +344,12 @@
 
                 <div class="list-card" style="border-color: var(--risk-y);"><div class="list-head" style="background: var(--risk-y); color:#333;">🟡 Batasi</div><div class="list-body" id="list-diet-y"></div></div>
                 <div class="list-card" style="border-color: var(--risk-r);"><div class="list-head" style="background: var(--risk-r);">🔴 Hindari</div><div class="list-body" id="list-diet-r"></div></div>
+            </div>
+
+            <div style="margin:25px 0; padding:20px; background:#f9fff9; border-radius:20px; border:2px solid #c8e6c9;">
+                <h3 style="color:var(--primary); margin-top:0;">🍽️ Panduan Piring Ramah Ginjal</h3>
+                <img src="CKD_diet.png" alt="Panduan piring ramah ginjal" loading="lazy" style="width:100%; max-width:350px; height:auto; border-radius:20px; display:block; margin:0 auto 15px;">
+                <a href="recipe.pdf" target="_blank" class="btn btn-outline">📥 Unduh Panduan Resep Ramah Ginjal (PDF)</a>
             </div>
             
             <hr style="margin: 20px 0;">
@@ -428,6 +444,13 @@
     </div>
 </div>
 
+<footer class="clinical-disclaimer">
+    <h2>Pemberitahuan medis dan penggunaan data</h2>
+    <p><strong>Situs ini hanya mendukung edukasi kesehatan dan diskusi dengan tenaga kesehatan. Situs ini tidak memberikan diagnosis, resep, atau keputusan medis individual.</strong> Konsultasikan gejala, hasil abnormal, atau perubahan obat kepada dokter atau apoteker.</p>
+    <p>KFRE memakai rentang usia, eGFR, dan UACR untuk estimasi edukasi perkiraan dan hanya ditampilkan untuk CKD G3–G5. Penilaian klinis memerlukan nilai laboratorium aktual dan alat tervalidasi. Referensi: <a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf" target="_blank">KDIGO 2024</a> dan <a href="https://doi.org/10.1001/jama.2011.451" target="_blank">studi KFRE asli</a>.</p>
+    <p>Rentang usia, jenis kelamin, fungsi ginjal, albuminuria, kondisi, dan pilihan obat hanya disimpan di browser perangkat ini dan dapat dihapus melalui “Hapus Data.” Busuanzi digunakan sebagai layanan pihak ketiga untuk menghitung kunjungan.</p>
+</footer>
+
 <nav class="bottom-nav">
     <div class="nav-item active" onclick="switchTab('home')"><span class="nav-icon">🏠</span>Beranda</div>
     <div class="nav-item" onclick="switchTab('meds')"><span class="nav-icon">💊</span>Obat</div>
@@ -494,10 +517,12 @@
         const sex = document.getElementById('kfre-sex').value; // 1=Male, 0=Female
         const egfr = parseFloat(document.getElementById('kfre-egfr').value);
         const uacr = parseFloat(document.getElementById('kfre-uacr').value);
-        const dm = document.getElementById('kfre-dm').value === '1';
-        const hf = document.getElementById('kfre-hf').value === '1';
+        const dmVal = document.getElementById('kfre-dm').value;
+        const hfVal = document.getElementById('kfre-hf').value;
+        const dm = dmVal === '1';
+        const hf = hfVal === '1';
         
-        if (isNaN(age) || isNaN(egfr) || isNaN(uacr) || sex === "") return;
+        if (isNaN(age) || age < 18 || age > 100 || isNaN(egfr) || egfr <= 0 || isNaN(uacr) || uacr < 0 || sex === "" || dmVal === "" || hfVal === "") return;
 
         document.getElementById('unified-result').classList.remove('hidden');
         
@@ -511,8 +536,8 @@
         else if (egfr >= 15) { row = '4'; stageText = 'G4'; }
         
         let col = '1', uacrText = 'Normal';
-        if (uacr >= 300) { col = '3'; uacrText = 'Makro'; } 
-        else if (uacr >= 30) { col = '2'; uacrText = 'Mikro'; }
+        if (uacr >= 300) { col = '3'; uacrText = 'A3'; }
+        else if (uacr >= 30) { col = '2'; uacrText = 'A2'; }
         
         const cellId = `cell-${row}-${col}`;
         const cell = document.getElementById(cellId);
@@ -536,17 +561,30 @@
         document.getElementById('risk-title').innerText = text;
         document.getElementById('risk-desc').innerText = `eGFR ${stageText} + UACR ${uacrText}`;
 
-        // KFRE Logic
+        updateMeds(egfr, dm, hf);
+        updateDiet(egfr, dm, hf);
+        updateArmorVisibility(dm, egfr, hf);
+
+        const adviceBox = document.getElementById('kfre-advice-box');
+        if (egfr >= 60) {
+            document.getElementById('res-2yr').innerText = "Saat ini lebih rendah";
+            document.getElementById('res-5yr').innerText = "Saat ini lebih rendah";
+            adviceBox.innerHTML = "Dengan eGFR ≥ 60, risiko jangka pendek gagal ginjal yang memerlukan dialisis umumnya lebih rendah. Tetap lakukan pemantauan rutin. UACR, perubahan fungsi ginjal, dan kondisi lain masih perlu dinilai bersama; KFRE terutama ditujukan untuk CKD G3–G5.";
+            adviceBox.style.borderLeftColor = "#0277bd";
+            return;
+        }
+
+        // KFRE 4-variable educational estimate for CKD G3-G5.
         const sexNum = parseFloat(sex);
-        const logACR = Math.log(uacr);
+        const logACR = Math.log(Math.max(uacr, 1));
         const sum = -0.2201 * (age/10 - 7.036) + 0.2467 * (sexNum - 0.5642) - 0.5567 * (egfr/5 - 7.222) + 0.4510 * (logACR - 5.137);
         const risk2 = 1 - Math.pow(0.9832, Math.exp(sum));
         const risk5 = 1 - Math.pow(0.9365, Math.exp(sum));
         
-        document.getElementById('res-2yr').innerText = (risk2 * 100).toFixed(1) + "%";
-        document.getElementById('res-5yr').innerText = (risk5 * 100).toFixed(1) + "%";
+        const formatApproxRisk = risk => risk * 100 < 1 ? "Di bawah 1%" : `Sekitar ${Math.round(risk * 100)}%`;
+        document.getElementById('res-2yr').innerText = formatApproxRisk(risk2);
+        document.getElementById('res-5yr').innerText = formatApproxRisk(risk5);
 
-        const adviceBox = document.getElementById('kfre-advice-box');
         let adviceHTML = "";
         if (risk2 >= 0.4) adviceHTML = `Risiko Gagal Ginjal sangat tinggi. Konsultasikan ke Nefrolog.`;
         else if (risk2 >= 0.1) adviceHTML = `Pertimbangkan masuk program perawatan ginjal kronis (CKD).`;
@@ -556,9 +594,6 @@
         if(hf) adviceHTML += "<br>❤️ <b>Gagal Jantung:</b> Kontrol cairan ketat.";
         adviceBox.innerHTML = adviceHTML;
 
-        updateMeds(egfr, dm, hf);
-        updateDiet(egfr, dm, hf);
-        updateArmorVisibility(dm, egfr, hf);
     }
 
     function updateMeds(egfr, dm, hf) {
@@ -566,7 +601,8 @@
         document.getElementById('med-content').classList.remove('hidden');
         
         // Update Profile Text
-        document.getElementById('med-egfr-val').innerText = egfr;
+        const egfrSelect = document.getElementById('kfre-egfr');
+        document.getElementById('med-egfr-val').innerText = egfrSelect.options[egfrSelect.selectedIndex].text;
         let conds = ['CKD']; 
         if(dm) conds.push('Diabetes'); 
         if(hf) conds.push('Gagal Jantung');
@@ -948,7 +984,6 @@
 </script>
 </body>
 </html>
-
 
 
 

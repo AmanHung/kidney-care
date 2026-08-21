@@ -2,8 +2,17 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="豐原醫院保腎護心助理，提供慢性腎臟病、糖尿病與心衰竭的風險認識、用藥、飲食及藥師諮詢衛教。">
+    <link rel="canonical" href="https://amanhung.github.io/kidney-care/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://amanhung.github.io/kidney-care/">
+    <link rel="alternate" hreflang="en" href="https://amanhung.github.io/kidney-care/en.html">
+    <link rel="alternate" hreflang="id" href="https://amanhung.github.io/kidney-care/id.html">
+    <link rel="alternate" hreflang="vi" href="https://amanhung.github.io/kidney-care/vn.html">
+    <link rel="alternate" hreflang="x-default" href="https://amanhung.github.io/kidney-care/">
     <title>保腎護心助理</title>
+    <link rel="stylesheet" href="site-common.css">
+    <script defer src="accessibility.js"></script>
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
     <style>
         :root {
@@ -17,7 +26,7 @@
         body { 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
             background: var(--bg); margin: 0; padding: 0; padding-bottom: calc(var(--nav-height) + 20px); 
-            color: var(--text); font-size: 19px; line-height: 1.5; user-select: none; 
+            color: var(--text); font-size: 19px; line-height: 1.5; user-select: text;
         }
         
        /* Header (回復原版字體) */
@@ -282,11 +291,11 @@
             </button>
         </div>
 
-            <div class="input-group"><label>1. 年齡</label><div class="select-wrapper">
+            <div class="input-group"><label for="kfre-age">1. 年齡區間</label><div class="select-wrapper">
                 <select id="kfre-age" onchange="updateAllRisks()">
                     <option value="" disabled selected>請選擇年齡...</option><option value="20">20-29 歲</option><option value="30">30-39 歲</option><option value="40">40-49 歲</option><option value="50">50-59 歲</option><option value="60">60-69 歲</option><option value="70">70-79 歲</option><option value="80">80-89 歲</option><option value="90">90 歲以上</option>
                 </select>
-            </div></div>
+            </div><span class="field-help">選擇最接近的區間即可，供快速衛教估算。</span></div>
 
             <div class="input-group"><label>2. 性別</label>
                 <div class="option-group" id="group-sex">
@@ -301,11 +310,11 @@
         3. 腎絲球過濾率 (eGFR) 
         <span class="help-icon" onclick="showHelp('egfr')">?</span>
     </label>
-                <div class="select-wrapper">
-                <select id="kfre-egfr" onchange="updateAllRisks()">
-                    <option value="" disabled selected>請選擇數值區間...</option><option value="90">正常 (eGFR ≥ 90)</option><option value="75">第2期 (eGFR 60-89)</option><option value="52">第3a期 (eGFR 45-59)</option><option value="37">第3b期 (eGFR 30-44)</option><option value="22">第4期 (eGFR 15-29)</option><option value="10">第5期 (eGFR < 15)</option>
-                </select>
-            </div></div>
+                <div class="select-wrapper"><select id="kfre-egfr" onchange="updateAllRisks()">
+                    <option value="" disabled selected>請選擇數值區間...</option><option value="90">正常 (eGFR ≥ 90)</option><option value="75">第2期 (eGFR 60-89)</option><option value="52">第3a期 (eGFR 45-59)</option><option value="37">第3b期 (eGFR 30-44)</option><option value="22">第4期 (eGFR 15-29)</option><option value="10">第5期 (eGFR &lt; 15)</option>
+                </select></div>
+                <span class="field-help">依最近一次檢驗報告選擇區間即可。</span>
+            </div>
 
             <div class="input-group">
     <label>
@@ -314,10 +323,11 @@
     </label>
                 <div class="option-group" id="group-uacr">
                     <div class="option-btn active" onclick="setOption('kfre-uacr', '10', this)">正常<br>&lt;30</div>
-                    <div class="option-btn" onclick="setOption('kfre-uacr', '150', this)">微量<br>30-300</div>
-                    <div class="option-btn" onclick="setOption('kfre-uacr', '500', this)">嚴重<br>&gt;300</div>
+                    <div class="option-btn" onclick="setOption('kfre-uacr', '150', this)">中度<br>30-299</div>
+                    <div class="option-btn" onclick="setOption('kfre-uacr', '500', this)">嚴重<br>≥300</div>
                 </div>
                 <input type="hidden" id="kfre-uacr" value="10" onchange="updateAllRisks()">
+                <span class="field-help">依檢驗報告選擇 A1、A2 或 A3 區間。</span>
             </div>
 
             <div class="input-group"><label>5. 是否有糖尿病 (DM)</label>
@@ -360,13 +370,14 @@
                     <div class="matrix-label">第5期<br><15</div><div class="matrix-cell bg-r" id="cell-5-1"></div><div class="matrix-cell bg-r" id="cell-5-2"></div><div class="matrix-cell bg-r" id="cell-5-3"></div>
                 </div>
                 <div id="kfre-result-box" style="background:#e1f5fe; border-radius:15px; padding:25px 15px; border:3px solid #b3e5fc; text-align:center; margin-top:25px; transition: all 0.3s;">
-                    <h3 id="kfre-result-title" style="margin:0 0 20px 0; color:#01579b; font-size:1.5rem; font-weight:900;">📅 未來洗腎機率預測</h3>
+                    <h3 id="kfre-result-title" style="margin:0 0 20px 0; color:#01579b; font-size:1.5rem; font-weight:900;">📅 未來腎衰竭風險衛教估算</h3>
                     <div style="display:flex; justify-content:space-around; margin-bottom:20px; align-items: flex-start;">
                         <div style="flex:1;"><span class="kfre-highlight-label">2年內洗腎機率</span><span id="res-2yr" class="kfre-highlight-value">--%</span></div>
                         <div style="width:2px; background:#ccc; opacity:0.5; height:60px; margin-top:10px;"></div>
                         <div style="flex:1;"><span class="kfre-highlight-label">5年內洗腎機率</span><span id="res-5yr" class="kfre-highlight-value">--%</span></div>
                     </div>
                     <div id="kfre-advice-box" style="background:white; padding:15px; border-radius:10px; text-align:left; font-size:1.1rem; line-height:1.6; border-left:6px solid #ccc; box-shadow:0 2px 5px rgba(0,0,0,0.05);">建議載入中...</div>
+                    <p class="kfre-scope-note">KFRE 僅於 CKD G3～G5（eGFR &lt; 60）顯示，結果僅供衛教與就醫溝通，不能取代醫療人員使用經驗證工具判讀。</p>
                 </div>
                 <p style="color:#d32f2f; font-weight:900; margin-top:25px; font-size:1.1rem;">👇 您的專屬用藥與飲食建議已生成，<br>請點選下方選單切換查看。</p>
             </div>
@@ -664,6 +675,13 @@
     </div>
 
 </div>
+
+<footer class="clinical-disclaimer">
+    <h2>醫療與資料使用說明</h2>
+    <p><strong>本網站僅供健康教育與就醫溝通參考，不提供診斷、處方或個別化醫療決策。</strong>身體不適、檢驗異常或藥物調整，請洽醫師或藥師。</p>
+    <p>KFRE 採年齡、eGFR 與 UACR 區間進行約略衛教估算，僅於 CKD G3～G5 顯示；臨床判讀仍須使用實際檢驗值及經驗證工具。參考：<a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf" target="_blank">KDIGO 2024</a>、<a href="https://doi.org/10.1001/jama.2011.451" target="_blank">KFRE 原始研究</a>。</p>
+    <p>您選擇的年齡區間、性別、腎功能、蛋白尿、疾病及用藥勾選，僅儲存在目前裝置的瀏覽器中，可由首頁「清除紀錄」刪除。本站另使用 Busuanzi 第三方服務統計瀏覽次數。</p>
+</footer>
 
 <nav class="bottom-nav">
     <div class="nav-item active" onclick="switchTab('home')"><span class="nav-icon">🏠</span>首頁</div>
@@ -1074,7 +1092,7 @@
         const hasDM = dmVal === '1'; 
         const hasHF = hfVal === '1';
         
-        if (isNaN(age) || sex === "" || isNaN(egfr) || isNaN(uacr) || dmVal === "" || hfVal === "") return;
+        if (isNaN(age) || age < 18 || age > 100 || sex === "" || isNaN(egfr) || egfr <= 0 || isNaN(uacr) || uacr < 0 || dmVal === "" || hfVal === "") return;
 
         document.getElementById('start-hint').classList.add('hidden');
         document.getElementById('unified-result').classList.remove('hidden');
@@ -1090,7 +1108,7 @@
         
         let col = '1', uacrText = '正常/輕微';
         if (uacr >= 300) { col = '3'; uacrText = '嚴重蛋白尿'; } 
-        else if (uacr >= 300) { col = '2'; uacrText = '微量蛋白尿'; }
+        else if (uacr >= 30) { col = '2'; uacrText = '中度蛋白尿'; }
 
         const cellId = `cell-${row}-${col}`;
         const cell = document.getElementById(cellId);
@@ -1126,16 +1144,25 @@
         updateDiet(egfr, hasDM, hasHF);
         updateArmorVisibility(hasDM, egfr, hasHF); 
 
-        // KFRE logic (Simplified)
+        const adviceBox = document.getElementById('kfre-advice-box');
+        if (egfr >= 60) {
+            document.getElementById('res-2yr').innerText = "目前較低";
+            document.getElementById('res-5yr').innerText = "目前較低";
+            adviceBox.innerHTML = "目前 eGFR ≥ 60，短期洗腎風險通常較低，請繼續定期追蹤。仍需搭配 UACR、腎功能變化與其他疾病綜合判斷；KFRE 主要適用於 CKD G3～G5。";
+            adviceBox.style.borderLeftColor = "#0277bd";
+            return;
+        }
+
+        // KFRE 4-variable educational estimate for CKD G3-G5.
         const sexNum = parseFloat(sex);
-        const logACR = Math.log(uacr);
+        const logACR = Math.log(Math.max(uacr, 1));
         const sum = -0.2201 * (age/10 - 7.036) + 0.2467 * (sexNum - 0.5642) - 0.5567 * (egfr/5 - 7.222) + 0.4510 * (logACR - 5.137);
         const risk2 = 1 - Math.pow(0.9832, Math.exp(sum));
         const risk5 = 1 - Math.pow(0.9365, Math.exp(sum));
-        document.getElementById('res-2yr').innerText = (risk2 * 100).toFixed(1) + "%";
-        document.getElementById('res-5yr').innerText = (risk5 * 100).toFixed(1) + "%";
+        const formatApproxRisk = risk => risk * 100 < 1 ? "低於 1%" : `約 ${Math.round(risk * 100)}%`;
+        document.getElementById('res-2yr').innerText = formatApproxRisk(risk2);
+        document.getElementById('res-5yr').innerText = formatApproxRisk(risk5);
 
-        const adviceBox = document.getElementById('kfre-advice-box');
         let adviceHTML = "", adviceBorder = "#ccc";
         let condText = [];
         if(hasDM) condText.push("糖尿病");
@@ -1160,8 +1187,8 @@
         document.getElementById('med-placeholder').classList.add('hidden');
         document.getElementById('med-content').classList.remove('hidden');
         
-        const sel = document.getElementById('kfre-egfr');
-        document.getElementById('med-egfr-val').innerText = sel.options[sel.selectedIndex].text.split(' ')[0];
+        const egfrSelect = document.getElementById('kfre-egfr');
+        document.getElementById('med-egfr-val').innerText = egfrSelect.options[egfrSelect.selectedIndex].text;
         
         let conds = ['CKD']; 
         if(hasDM) conds.push('糖尿病'); 
@@ -1743,7 +1770,6 @@
 </script>
 </body>
 </html>
-
 
 
 

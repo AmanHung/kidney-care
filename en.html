@@ -2,8 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Feng Yuan Hospital Kidney Care Assistant for CKD, diabetes and heart failure education, medication safety, diet and pharmacist consultation.">
+    <link rel="canonical" href="https://amanhung.github.io/kidney-care/en.html">
+    <link rel="alternate" hreflang="zh-Hant" href="https://amanhung.github.io/kidney-care/">
+    <link rel="alternate" hreflang="en" href="https://amanhung.github.io/kidney-care/en.html">
+    <link rel="alternate" hreflang="id" href="https://amanhung.github.io/kidney-care/id.html">
+    <link rel="alternate" hreflang="vi" href="https://amanhung.github.io/kidney-care/vn.html">
+    <link rel="alternate" hreflang="x-default" href="https://amanhung.github.io/kidney-care/">
     <title>Kidney Care Assistant</title>
+    <link rel="stylesheet" href="site-common.css">
+    <script defer src="accessibility.js"></script>
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
     <style>
         :root {
@@ -17,7 +26,7 @@
         body { 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
             background: var(--bg); margin: 0; padding: 0; padding-bottom: calc(var(--nav-height) + 20px); 
-            color: var(--text); font-size: 19px; line-height: 1.5; user-select: none; 
+            color: var(--text); font-size: 19px; line-height: 1.5; user-select: text;
         }
         
         /* Header */
@@ -261,11 +270,11 @@
                 </button>
             </div>
 
-            <div class="input-group"><label>1. Age</label><div class="select-wrapper">
+            <div class="input-group"><label for="kfre-age">1. Age range</label><div class="select-wrapper">
                 <select id="kfre-age" onchange="updateAllRisks()">
                     <option value="" disabled selected>Select Age...</option><option value="20">20-29</option><option value="30">30-39</option><option value="40">40-49</option><option value="50">50-59</option><option value="60">60-69</option><option value="70">70-79</option><option value="80">80-89</option><option value="90">90+</option>
                 </select>
-            </div></div>
+            </div><span class="field-help">Choose the closest range for a quick educational estimate.</span></div>
 
             <div class="input-group"><label>2. Gender</label>
                 <div class="option-group" id="group-sex">
@@ -280,11 +289,10 @@
                     3. eGFR 
                     <span class="help-icon" onclick="showHelp('egfr')">?</span>
                 </label>
-                <div class="select-wrapper">
-                    <select id="kfre-egfr" onchange="updateAllRisks()">
-                        <option value="" disabled selected>Select Range...</option><option value="90">Normal (eGFR ≥ 90)</option><option value="75">Stage 2 (eGFR 60-89)</option><option value="52">Stage 3a (eGFR 45-59)</option><option value="37">Stage 3b (eGFR 30-44)</option><option value="22">Stage 4 (eGFR 15-29)</option><option value="10">Stage 5 (eGFR < 15)</option>
-                    </select>
-                </div>
+                <div class="select-wrapper"><select id="kfre-egfr" onchange="updateAllRisks()">
+                    <option value="" disabled selected>Select Range...</option><option value="90">Normal (eGFR ≥ 90)</option><option value="75">Stage 2 (eGFR 60-89)</option><option value="52">Stage 3a (eGFR 45-59)</option><option value="37">Stage 3b (eGFR 30-44)</option><option value="22">Stage 4 (eGFR 15-29)</option><option value="10">Stage 5 (eGFR &lt; 15)</option>
+                </select></div>
+                <span class="field-help">Choose the range shown on the latest laboratory report.</span>
             </div>
 
             <div class="input-group">
@@ -293,11 +301,12 @@
                     <span class="help-icon" onclick="showHelp('uacr')">?</span>
                 </label>
                 <div class="option-group" id="group-uacr">
-                    <div class="option-btn active" onclick="setOption('kfre-uacr', '10', this)">Normal<br>&lt;30</div>
-                    <div class="option-btn" onclick="setOption('kfre-uacr', '150', this)">Micro<br>30-300</div>
-                    <div class="option-btn" onclick="setOption('kfre-uacr', '500', this)">Macro<br>&gt;300</div>
+                    <div class="option-btn active" onclick="setOption('kfre-uacr', '10', this)">A1<br>&lt;30</div>
+                    <div class="option-btn" onclick="setOption('kfre-uacr', '150', this)">A2<br>30-299</div>
+                    <div class="option-btn" onclick="setOption('kfre-uacr', '500', this)">A3<br>≥300</div>
                 </div>
                 <input type="hidden" id="kfre-uacr" value="10" onchange="updateAllRisks()">
+                <span class="field-help">Choose the A1, A2 or A3 category from the laboratory report.</span>
             </div>
 
             <div class="input-group"><label>5. Diabetes (DM)</label>
@@ -340,13 +349,14 @@
                     <div class="matrix-label">G5<br><15</div><div class="matrix-cell bg-r" id="cell-5-1"></div><div class="matrix-cell bg-r" id="cell-5-2"></div><div class="matrix-cell bg-r" id="cell-5-3"></div>
                 </div>
                 <div id="kfre-result-box" style="background:#e1f5fe; border-radius:15px; padding:25px 15px; border:3px solid #b3e5fc; text-align:center; margin-top:25px; transition: all 0.3s;">
-                    <h3 id="kfre-result-title" style="margin:0 0 20px 0; color:#01579b; font-size:1.5rem; font-weight:900;">📅 Kidney Failure Prediction</h3>
+                    <h3 id="kfre-result-title" style="margin:0 0 20px 0; color:#01579b; font-size:1.5rem; font-weight:900;">📅 Educational Kidney Failure Risk Estimate</h3>
                     <div style="display:flex; justify-content:space-around; margin-bottom:20px; align-items: flex-start;">
                         <div style="flex:1;"><span class="kfre-highlight-label">2-Year Risk</span><span id="res-2yr" class="kfre-highlight-value">--%</span></div>
                         <div style="width:2px; background:#ccc; opacity:0.5; height:60px; margin-top:10px;"></div>
                         <div style="flex:1;"><span class="kfre-highlight-label">5-Year Risk</span><span id="res-5yr" class="kfre-highlight-value">--%</span></div>
                     </div>
                     <div id="kfre-advice-box" style="background:white; padding:15px; border-radius:10px; text-align:left; font-size:1.1rem; line-height:1.6; border-left:6px solid #ccc; box-shadow:0 2px 5px rgba(0,0,0,0.05);">Loading...</div>
+                    <p class="kfre-scope-note">KFRE is shown only for CKD G3–G5 (eGFR &lt; 60). It supports education and discussion and does not replace assessment with a validated clinical tool.</p>
                 </div>
                 <p style="color:#d32f2f; font-weight:900; margin-top:25px; font-size:1.1rem;">👇 Personalized advice is ready.<br>Check tabs below.</p>
             </div>
@@ -452,8 +462,8 @@
             </div>
             
             <div style="margin: 30px 0; text-align: center;">
-                <h3 style="color: var(--primary); font-size: 1.5rem; font-weight: 900; margin: 0 0 15px 0;">🍽️ 護腎餐盤</h3>
-                <img src="CKD_diet.png" alt="護腎餐盤" loading="lazy" style="width: 100%; max-width: 350px; height: auto; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); display: block; margin: 0 auto;">
+                <h3 style="color: var(--primary); font-size: 1.5rem; font-weight: 900; margin: 0 0 15px 0;">🍽️ Kidney-Friendly Plate</h3>
+                <img src="CKD_diet.png" alt="Kidney-friendly plate guide" loading="lazy" style="width: 100%; max-width: 350px; height: auto; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); display: block; margin: 0 auto;">
                 
                 <a href="recipe.pdf" target="_blank" class="btn" style="margin-top: 20px; background: linear-gradient(135deg, #2e7d32, #1b5e20); box-shadow: 0 6px 15px rgba(46, 125, 50, 0.3);">
                     📥 Download: Kidney Friendly Recipes (PDF)
@@ -636,6 +646,13 @@
     </div>
 
 </div>
+
+<footer class="clinical-disclaimer">
+    <h2>Medical and data-use notice</h2>
+    <p><strong>This website supports health education and discussion with healthcare professionals. It does not provide diagnosis, prescriptions, or individualized medical decisions.</strong> Consult a doctor or pharmacist for symptoms, abnormal results, or medication changes.</p>
+    <p>KFRE uses age, eGFR and UACR ranges to provide an approximate educational estimate and is shown only for CKD G3–G5. Clinical assessment requires actual laboratory values and a validated tool. References: <a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf" target="_blank">KDIGO 2024</a> and the <a href="https://doi.org/10.1001/jama.2011.451" target="_blank">original KFRE study</a>.</p>
+    <p>Your selected age range, sex, kidney function, albuminuria, conditions and medication checks are stored only in this browser and can be removed with “Clear / Reset.” Busuanzi, a third-party service, is used to count page views.</p>
+</footer>
 
 <nav class="bottom-nav">
     <div class="nav-item active" onclick="switchTab('home')"><span class="nav-icon">🏠</span>Home</div>
@@ -877,7 +894,7 @@
         const hasDM = dmVal === '1'; 
         const hasHF = hfVal === '1';
         
-        if (isNaN(age) || sex === "" || isNaN(egfr) || isNaN(uacr) || dmVal === "" || hfVal === "") return;
+        if (isNaN(age) || age < 18 || age > 100 || sex === "" || isNaN(egfr) || egfr <= 0 || isNaN(uacr) || uacr < 0 || dmVal === "" || hfVal === "") return;
 
         document.getElementById('start-hint').classList.add('hidden');
         document.getElementById('unified-result').classList.remove('hidden');
@@ -893,7 +910,7 @@
         
         let col = '1', uacrText = 'Normal';
         if (uacr >= 300) { col = '3'; uacrText = 'Macro'; } 
-        else if (uacr >= 300) { col = '2'; uacrText = 'Micro'; }
+        else if (uacr >= 30) { col = '2'; uacrText = 'A2'; }
 
         const cellId = `cell-${row}-${col}`;
         const cell = document.getElementById(cellId);
@@ -929,16 +946,25 @@
         updateDiet(egfr, hasDM, hasHF);
         updateArmorVisibility(hasDM, egfr, hasHF); 
 
-        // KFRE logic (Same formula)
+        const adviceBox = document.getElementById('kfre-advice-box');
+        if (egfr >= 60) {
+            document.getElementById('res-2yr').innerText = "Lower at present";
+            document.getElementById('res-5yr').innerText = "Lower at present";
+            adviceBox.innerHTML = "With eGFR ≥ 60, the short-term risk of kidney failure requiring dialysis is generally lower. Please continue regular follow-up. UACR, changes in kidney function and other conditions still require combined assessment; KFRE is primarily intended for CKD G3–G5.";
+            adviceBox.style.borderLeftColor = "#0277bd";
+            return;
+        }
+
+        // KFRE 4-variable educational estimate for CKD G3-G5.
         const sexNum = parseFloat(sex);
-        const logACR = Math.log(uacr);
+        const logACR = Math.log(Math.max(uacr, 1));
         const sum = -0.2201 * (age/10 - 7.036) + 0.2467 * (sexNum - 0.5642) - 0.5567 * (egfr/5 - 7.222) + 0.4510 * (logACR - 5.137);
         const risk2 = 1 - Math.pow(0.9832, Math.exp(sum));
         const risk5 = 1 - Math.pow(0.9365, Math.exp(sum));
-        document.getElementById('res-2yr').innerText = (risk2 * 100).toFixed(1) + "%";
-        document.getElementById('res-5yr').innerText = (risk5 * 100).toFixed(1) + "%";
+        const formatApproxRisk = risk => risk * 100 < 1 ? "Below 1%" : `About ${Math.round(risk * 100)}%`;
+        document.getElementById('res-2yr').innerText = formatApproxRisk(risk2);
+        document.getElementById('res-5yr').innerText = formatApproxRisk(risk5);
 
-        const adviceBox = document.getElementById('kfre-advice-box');
         let adviceHTML = "", adviceBorder = "#ccc";
         let condText = [];
         if(hasDM) condText.push("Diabetes");
@@ -963,8 +989,8 @@
         document.getElementById('med-placeholder').classList.add('hidden');
         document.getElementById('med-content').classList.remove('hidden');
         
-        const sel = document.getElementById('kfre-egfr');
-        document.getElementById('med-egfr-val').innerText = sel.options[sel.selectedIndex].text.split(' ')[0];
+        const egfrSelect = document.getElementById('kfre-egfr');
+        document.getElementById('med-egfr-val').innerText = egfrSelect.options[egfrSelect.selectedIndex].text;
         
         let conds = ['CKD']; 
         if(hasDM) conds.push('DM'); 
@@ -1378,5 +1404,4 @@
 </script>
 </body>
 </html>
-
 
