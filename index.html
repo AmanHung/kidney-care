@@ -12,7 +12,9 @@
     <link rel="alternate" hreflang="x-default" href="https://amanhung.github.io/kidney-care/">
     <title>保腎護心助理</title>
     <link rel="stylesheet" href="site-common.css">
+    <link rel="stylesheet" href="patient-home.css">
     <script defer src="accessibility.js"></script>
+    <script defer src="patient-home.js"></script>
     <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
     <style>
         :root {
@@ -338,7 +340,7 @@
                 <input type="hidden" id="kfre-dm" value="" onchange="updateAllRisks()">
             </div>
 
-            <div class="input-group"><label>7. 是否有心衰竭 (HF)</label>
+            <div class="input-group"><label>6. 是否有心衰竭 (HF)</label>
                 <div class="option-group" id="group-hf">
                     <div class="option-btn" onclick="setOption('kfre-hf', '0', this); checkHFSymptoms(false);">無</div>
                     <div class="option-btn" onclick="setOption('kfre-hf', '1', this); checkHFSymptoms(true);">有</div>
@@ -448,7 +450,7 @@
         
         <div class="card">
             <h2>🔍 不清楚自己用什麼藥？</h2>
-            <div style="display:flex; gap:15px;"><button class="btn" style="margin:0; flex:1;" onclick="switchTab('consult')">💬 諮詢藥師</button><a href="https://www.fyh.mohw.gov.tw/?aid=519" target="_blank" class="btn btn-outline" style="margin:0; flex:1; display:flex; align-items:center; justify-content:center;">🏥 藥品查詢</a></div>
+            <div style="display:flex; gap:15px;"><button class="btn" style="margin:0; flex:1;" onclick="switchTab('consult')">💬 諮詢藥師</button><a href="https://amanhung.github.io/Formulary/" target="_blank" class="btn btn-outline" style="margin:0; flex:1; display:flex; align-items:center; justify-content:center;">🏥 藥品查詢</a></div>
         </div>
     </div>
 
