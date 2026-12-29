@@ -467,9 +467,10 @@
                    <div id="protein-guide-box" style="margin: 15px 0; padding: 15px; background-color: #f1f8e9; border: 2px dashed #558b2f; border-radius: 12px; display: none;">
                         <p style="margin: 0; font-size: 1.1rem; color: #33691e; font-weight: 900;">🥩 每日蛋白質建議攝取量</p>
                         <div style="display: flex; align-items: baseline; margin-top: 5px;">
-                            <span id="protein-guide-val" style="font-size: 2.5rem; font-weight: 900; color: #2e7d32;">--</span>
+                            <span id="protein-guide-val" style="font-size: 2.4rem; white-space: nowrap; font-weight: 900; color: #2e7d32;">--</span>
                             <span style="margin-left: 8px; font-size: 1.1rem; font-weight:bold; color:#558b2f;"><span id="protein-guide-unit">克 / 每公斤體重</span></span>
                         </div>
+                        <p id="protein-guide-formula" style="margin: 2px 0 0 0; font-size: 0.9rem; color: #777; font-weight: bold;"></p>
                         <p style="margin: 5px 0 0 0; font-size: 0.95rem; color: #666; font-weight:bold;">(依據您的腎功能分期建議)</p>
                     </div>
                     <div class="list-body" id="list-diet-g"></div>
@@ -1258,10 +1259,14 @@
             const unitEl = document.getElementById('protein-guide-unit');
             if (!isNaN(weight) && weight >= 20 && weight <= 300) {
                 pVal.innerText = Math.round(lo*weight) + " ~ " + Math.round(hi*weight);
-                if (unitEl) unitEl.innerText = "克 / 天 (" + lo.toFixed(1) + "~" + hi.toFixed(1) + " 克 / 每公斤體重 × " + weight + " kg)";
+                if (unitEl) unitEl.innerText = "克 / 天";
+                const fEl = document.getElementById('protein-guide-formula');
+                if (fEl) fEl.innerText = "(" + lo.toFixed(1) + "~" + hi.toFixed(1) + " 克 / 每公斤體重 × " + weight + " kg)";
             } else {
                 pVal.innerText = lo.toFixed(1) + " ~ " + hi.toFixed(1);
                 if (unitEl) unitEl.innerText = "克 / 每公斤體重";
+                const fEl2 = document.getElementById('protein-guide-formula');
+                if (fEl2) fEl2.innerText = "";
             }
             pVal.style.color = egfr < 45 ? "#d84315" : "#2e7d32";
         }
