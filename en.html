@@ -272,11 +272,7 @@
                 </button>
             </div>
 
-            <div class="input-group"><label for="kfre-age">1. Age range</label><div class="select-wrapper">
-                <select id="kfre-age" onchange="updateAllRisks()">
-                    <option value="" disabled selected>Select Age...</option><option value="20">20-29</option><option value="30">30-39</option><option value="40">40-49</option><option value="50">50-59</option><option value="60">60-69</option><option value="70">70-79</option><option value="80">80-89</option><option value="90">90+</option>
-                </select>
-            </div><span class="field-help">Choose the closest range for a quick educational estimate.</span></div>
+            <div class="input-group"><label for="kfre-age">1. Age (years)</label><input type="number" id="kfre-age" min="18" max="100" step="1" inputmode="numeric" placeholder="Enter age, e.g. 65" oninput="updateAllRisks()"><span class="field-help">Enter your actual age for risk estimation.</span></div>
 
             <div class="input-group"><label>2. Gender</label>
                 <div class="option-group" id="group-sex">
@@ -285,10 +281,11 @@
                 </div>
                 <input type="hidden" id="kfre-sex" onchange="updateAllRisks()">
             </div>
+            <div class="input-group"><label for="body-weight">3. Weight (kg)</label><input type="number" id="body-weight" min="20" max="300" step="0.1" inputmode="decimal" placeholder="Enter weight, e.g. 60" oninput="updateAllRisks()"><span class="field-help">Used to calculate daily protein target (g).</span></div>
             
             <div class="input-group">
                 <label>
-                    3. eGFR 
+                    4. eGFR 
                     <span class="help-icon" onclick="showHelp('egfr')">?</span>
                 </label>
                 <div class="select-wrapper"><select id="kfre-egfr" onchange="updateAllRisks()">
@@ -299,7 +296,7 @@
 
             <div class="input-group">
                 <label>
-                    4. Urine Protein (UACR)
+                    5. Urine Protein (UACR)
                     <span class="help-icon" onclick="showHelp('uacr')">?</span>
                 </label>
                 <div class="option-group" id="group-uacr">
@@ -311,7 +308,7 @@
                 <span class="field-help">Choose the A1, A2 or A3 category from the laboratory report.</span>
             </div>
 
-            <div class="input-group"><label>5. Diabetes (DM)</label>
+            <div class="input-group"><label>6. Diabetes (DM)</label>
                 <div class="option-group" id="group-dm">
                     <div class="option-btn" onclick="setOption('kfre-dm', '0', this)">No</div>
                     <div class="option-btn" onclick="setOption('kfre-dm', '1', this)">Yes</div>
@@ -319,7 +316,7 @@
                 <input type="hidden" id="kfre-dm" value="" onchange="updateAllRisks()">
             </div>
 
-            <div class="input-group"><label>6. Heart Failure (HF)</label>
+            <div class="input-group"><label>7. Heart Failure (HF)</label>
                 <div class="option-group" id="group-hf">
                     <div class="option-btn" onclick="setOption('kfre-hf', '0', this); checkHFSymptoms(false);">No</div>
                     <div class="option-btn" onclick="setOption('kfre-hf', '1', this); checkHFSymptoms(true);">Yes</div>
@@ -438,7 +435,7 @@
                         <p style="margin: 0; font-size: 1.1rem; color: #33691e; font-weight: 900;">🥩 Daily Protein Target</p>
                         <div style="display: flex; align-items: baseline; margin-top: 5px;">
                             <span id="protein-guide-val" style="font-size: 2.5rem; font-weight: 900; color: #2e7d32;">--</span>
-                            <span style="margin-left: 8px; font-size: 1.1rem; font-weight:bold; color:#558b2f;">g / kg</span>
+                            <span style="margin-left: 8px; font-size: 1.1rem; font-weight:bold; color:#558b2f;"><span id="protein-guide-unit">g / kg</span></span>
                         </div>
                         <p style="margin: 5px 0 0 0; font-size: 0.95rem; color: #666; font-weight:bold;">(Based on CKD Stage)</p>
                     </div>
@@ -653,7 +650,7 @@
     <h2>Medical and data-use notice</h2>
     <p><strong>This website supports health education and discussion with healthcare professionals. It does not provide diagnosis, prescriptions, or individualized medical decisions.</strong> Consult a doctor or pharmacist for symptoms, abnormal results, or medication changes.</p>
     <p>KFRE uses age, eGFR and UACR ranges to provide an approximate educational estimate and is shown only for CKD G3–G5. Clinical assessment requires actual laboratory values and a validated tool. References: <a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf" target="_blank">KDIGO 2024</a> and the <a href="https://doi.org/10.1001/jama.2011.451" target="_blank">original KFRE study</a>.</p>
-    <p>Your selected age range, sex, kidney function, albuminuria, conditions and medication checks are stored only in this browser and can be removed with “Clear / Reset.” Busuanzi, a third-party service, is used to count page views.</p>
+    <p>Your age, weight, sex, kidney function, albuminuria, conditions and medication checks are stored only in this browser and can be removed with “Clear / Reset.” Busuanzi, a third-party service, is used to count page views.</p>
 </footer>
 
 <nav class="bottom-nav">
@@ -1049,13 +1046,17 @@
         const pVal = document.getElementById('protein-guide-val');
         if(pBox) {
             pBox.style.display = 'block';
-            if (egfr < 45) {
-                pVal.innerText = "0.6 ~ 0.8";
-                pVal.style.color = "#d84315";
+            const weight = parseFloat(document.getElementById('body-weight')?.value);
+            const lo = egfr < 45 ? 0.6 : 0.8, hi = 0.8 + (egfr < 45 ? 0 : 0.2);
+            const unitEl = document.getElementById('protein-guide-unit');
+            if (!isNaN(weight) && weight >= 20 && weight <= 300) {
+                pVal.innerText = Math.round(lo*weight) + " ~ " + Math.round(hi*weight);
+                if (unitEl) unitEl.innerText = "g / day (" + lo.toFixed(1) + "~" + hi.toFixed(1) + " g / kg × " + weight + " kg)";
             } else {
-                pVal.innerText = "0.8 ~ 1.0";
-                pVal.style.color = "#2e7d32"; 
+                pVal.innerText = lo.toFixed(1) + " ~ " + hi.toFixed(1);
+                if (unitEl) unitEl.innerText = "g / kg";
             }
+            pVal.style.color = egfr < 45 ? "#d84315" : "#2e7d32";
         }
 
         const g = document.getElementById('list-diet-g'), y = document.getElementById('list-diet-y'), r = document.getElementById('list-diet-r');
@@ -1338,6 +1339,7 @@
     function saveUserData() {
         const data = {
             age: document.getElementById('kfre-age').value,
+            weight: document.getElementById('body-weight')?.value || '',
             sex: document.getElementById('kfre-sex').value,
             egfr: document.getElementById('kfre-egfr').value,
             uacr: document.getElementById('kfre-uacr').value,
@@ -1361,6 +1363,7 @@
         try {
             const data = JSON.parse(raw);
             if (data.age) document.getElementById('kfre-age').value = data.age;
+            if (data.weight && document.getElementById('body-weight')) document.getElementById('body-weight').value = data.weight;
             if (data.egfr) document.getElementById('kfre-egfr').value = data.egfr;
             restoreOptionGroup('kfre-sex', data.sex);
             restoreOptionGroup('kfre-uacr', data.uacr);

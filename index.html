@@ -293,11 +293,7 @@
             </button>
         </div>
 
-            <div class="input-group"><label for="kfre-age">1. 年齡區間</label><div class="select-wrapper">
-                <select id="kfre-age" onchange="updateAllRisks()">
-                    <option value="" disabled selected>請選擇年齡...</option><option value="20">20-29 歲</option><option value="30">30-39 歲</option><option value="40">40-49 歲</option><option value="50">50-59 歲</option><option value="60">60-69 歲</option><option value="70">70-79 歲</option><option value="80">80-89 歲</option><option value="90">90 歲以上</option>
-                </select>
-            </div><span class="field-help">選擇最接近的區間即可，供快速衛教估算。</span></div>
+            <div class="input-group"><label for="kfre-age">1. 年齡（歲）</label><input type="number" id="kfre-age" min="18" max="100" step="1" inputmode="numeric" placeholder="請輸入年齡，例如 65" oninput="updateAllRisks()"><span class="field-help">直接輸入實際年齡，供風險估算使用。</span></div>
 
             <div class="input-group"><label>2. 性別</label>
                 <div class="option-group" id="group-sex">
@@ -306,10 +302,11 @@
                 </div>
                 <input type="hidden" id="kfre-sex" onchange="updateAllRisks()">
             </div>
+            <div class="input-group"><label for="body-weight">3. 體重（公斤）</label><input type="number" id="body-weight" min="20" max="300" step="0.1" inputmode="decimal" placeholder="請輸入體重，例如 60" oninput="updateAllRisks()"><span class="field-help">用於計算每日蛋白質建議量（克）。</span></div>
             
             <div class="input-group">
     <label>
-        3. 腎絲球過濾率 (eGFR) 
+        4. 腎絲球過濾率 (eGFR) 
         <span class="help-icon" onclick="showHelp('egfr')">?</span>
     </label>
                 <div class="select-wrapper"><select id="kfre-egfr" onchange="updateAllRisks()">
@@ -320,7 +317,7 @@
 
             <div class="input-group">
     <label>
-        4. 蛋白尿狀況 (UACR)
+        5. 蛋白尿狀況 (UACR)
         <span class="help-icon" onclick="showHelp('uacr')">?</span>
     </label>
                 <div class="option-group" id="group-uacr">
@@ -332,7 +329,7 @@
                 <span class="field-help">依檢驗報告選擇 A1、A2 或 A3 區間。</span>
             </div>
 
-            <div class="input-group"><label>5. 是否有糖尿病 (DM)</label>
+            <div class="input-group"><label>6. 是否有糖尿病 (DM)</label>
                 <div class="option-group" id="group-dm">
                     <div class="option-btn" onclick="setOption('kfre-dm', '0', this)">無</div>
                     <div class="option-btn" onclick="setOption('kfre-dm', '1', this)">有</div>
@@ -340,7 +337,7 @@
                 <input type="hidden" id="kfre-dm" value="" onchange="updateAllRisks()">
             </div>
 
-            <div class="input-group"><label>6. 是否有心衰竭 (HF)</label>
+            <div class="input-group"><label>7. 是否有心衰竭 (HF)</label>
                 <div class="option-group" id="group-hf">
                     <div class="option-btn" onclick="setOption('kfre-hf', '0', this); checkHFSymptoms(false);">無</div>
                     <div class="option-btn" onclick="setOption('kfre-hf', '1', this); checkHFSymptoms(true);">有</div>
@@ -469,7 +466,7 @@
                         <p style="margin: 0; font-size: 1.1rem; color: #33691e; font-weight: 900;">🥩 每日蛋白質建議攝取量</p>
                         <div style="display: flex; align-items: baseline; margin-top: 5px;">
                             <span id="protein-guide-val" style="font-size: 2.5rem; font-weight: 900; color: #2e7d32;">--</span>
-                            <span style="margin-left: 8px; font-size: 1.1rem; font-weight:bold; color:#558b2f;">克 / 每公斤體重</span>
+                            <span style="margin-left: 8px; font-size: 1.1rem; font-weight:bold; color:#558b2f;"><span id="protein-guide-unit">克 / 每公斤體重</span></span>
                         </div>
                         <p style="margin: 5px 0 0 0; font-size: 0.95rem; color: #666; font-weight:bold;">(依據您的腎功能分期建議)</p>
                     </div>
@@ -682,7 +679,7 @@
     <h2>醫療與資料使用說明</h2>
     <p><strong>本網站僅供健康教育與就醫溝通參考，不提供診斷、處方或個別化醫療決策。</strong>身體不適、檢驗異常或藥物調整，請洽醫師或藥師。</p>
     <p>KFRE 採年齡、eGFR 與 UACR 區間進行約略衛教估算，僅於 CKD G3～G5 顯示；臨床判讀仍須使用實際檢驗值及經驗證工具。參考：<a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf" target="_blank">KDIGO 2024</a>、<a href="https://doi.org/10.1001/jama.2011.451" target="_blank">KFRE 原始研究</a>。</p>
-    <p>您選擇的年齡區間、性別、腎功能、蛋白尿、疾病及用藥勾選，僅儲存在目前裝置的瀏覽器中，可由首頁「清除紀錄」刪除。本站另使用 Busuanzi 第三方服務統計瀏覽次數。</p>
+    <p>您輸入的年齡、體重、性別、腎功能、蛋白尿、疾病及用藥勾選，僅儲存在目前裝置的瀏覽器中，可由首頁「清除紀錄」刪除。本站另使用 Busuanzi 第三方服務統計瀏覽次數。</p>
 </footer>
 
 <nav class="bottom-nav">
@@ -1254,13 +1251,17 @@
             pBox.style.display = 'block';
             // 判斷邏輯：eGFR < 45 (CKD 3b-5) 建議低蛋白 0.6-0.8
             // eGFR >= 45 (CKD 1-3a) 建議正常適量 0.8-1.0
-            if (egfr < 45) {
-                pVal.innerText = "0.6 ~ 0.8";
-                pVal.style.color = "#d84315"; // 橘紅色強調限制
+            const weight = parseFloat(document.getElementById('body-weight')?.value);
+            const lo = egfr < 45 ? 0.6 : 0.8, hi = 0.8 + (egfr < 45 ? 0 : 0.2);
+            const unitEl = document.getElementById('protein-guide-unit');
+            if (!isNaN(weight) && weight >= 20 && weight <= 300) {
+                pVal.innerText = Math.round(lo*weight) + " ~ " + Math.round(hi*weight);
+                if (unitEl) unitEl.innerText = "克 / 天 (" + lo.toFixed(1) + "~" + hi.toFixed(1) + " 克 / 每公斤體重 × " + weight + " kg)";
             } else {
-                pVal.innerText = "0.8 ~ 1.0"; // 一般健康建議
-                pVal.style.color = "#2e7d32"; // 綠色
+                pVal.innerText = lo.toFixed(1) + " ~ " + hi.toFixed(1);
+                if (unitEl) unitEl.innerText = "克 / 每公斤體重";
             }
+            pVal.style.color = egfr < 45 ? "#d84315" : "#2e7d32";
         }
 
         const g = document.getElementById('list-diet-g'), y = document.getElementById('list-diet-y'), r = document.getElementById('list-diet-r');
@@ -1649,6 +1650,7 @@
     function saveUserData() {
         const data = {
             age: document.getElementById('kfre-age').value,
+            weight: document.getElementById('body-weight')?.value || '',
             sex: document.getElementById('kfre-sex').value,
             egfr: document.getElementById('kfre-egfr').value,
             uacr: document.getElementById('kfre-uacr').value,
@@ -1677,6 +1679,7 @@
 
             // [步驟一] 先還原基本資料 (這是開啟裝備欄的鑰匙)
             if (data.age) document.getElementById('kfre-age').value = data.age;
+            if (data.weight && document.getElementById('body-weight')) document.getElementById('body-weight').value = data.weight;
             if (data.egfr) document.getElementById('kfre-egfr').value = data.egfr;
             restoreOptionGroup('kfre-sex', data.sex);
             restoreOptionGroup('kfre-uacr', data.uacr);

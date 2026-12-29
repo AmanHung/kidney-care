@@ -28,7 +28,7 @@
             finish: '完成，顯示結果',
             cancel: '暫時收起',
             incomplete: '請先完成所有基本資料，系統才會顯示 CKD 矩陣及風險卡。',
-            profileLabels: { sex: '性別', dm: '糖尿病', hf: '心衰竭' }
+            ageUnit: '歲', profileLabels: { sex: '性別', dm: '糖尿病', hf: '心衰竭' }
         },
         en: {
             welcomeTitle: 'Do you feel unwell today?', welcomeText: 'Use the quick check for new symptoms. Use the bottom menu for medicines and food.',
@@ -36,7 +36,7 @@
             close: 'Back to home choices', checkTitle: 'Which best describes today?', checkText: 'Choose the closest option. This is not a diagnosis. Get urgent help if the situation feels critical.',
             checkButtons: ['Severe breathlessness, chest pain, blue lips or confusion','More breathless, more swollen, unable to lie flat or sudden weight gain','No new symptoms; about the same as usual'],
             checkResults: ['These may be emergency warning signs. Call your local emergency number or go to the emergency department now. Do not drive yourself.','Contact your care team or pharmacist today to ask whether earlier review is needed. Do not change medicines on your own.','Continue medicines as directed and watch weight, breathing and swelling. Recheck if anything changes.'],
-            lookupTitle:'What would you like to check?',lookupText:'Choose an item to open the existing search tool.',meds:'Check medicines',diet:'Check foods',savedTitle:'Previous information loaded',updated:'Last updated: ',inherited:'Using information already saved on this device',edit:'Edit my information',showResult:'View kidney result',finish:'Done — show result',cancel:'Hide for now',incomplete:'Complete the basic information to display the CKD matrix and risk card.',profileLabels:{sex:'Sex',dm:'Diabetes',hf:'Heart failure'}
+            lookupTitle:'What would you like to check?',lookupText:'Choose an item to open the existing search tool.',meds:'Check medicines',diet:'Check foods',savedTitle:'Previous information loaded',updated:'Last updated: ',inherited:'Using information already saved on this device',edit:'Edit my information',showResult:'View kidney result',finish:'Done — show result',cancel:'Hide for now',incomplete:'Complete the basic information to display the CKD matrix and risk card.',ageUnit:'y/o',profileLabels:{sex:'Sex',dm:'Diabetes',hf:'Heart failure'}
         },
         id: {
             welcomeTitle:'Apakah Anda merasa tidak sehat hari ini?',welcomeText:'Gunakan pemeriksaan cepat untuk keluhan baru. Gunakan menu bawah untuk obat dan makanan.',
@@ -44,7 +44,7 @@
             close:'Kembali ke pilihan utama',checkTitle:'Mana yang paling sesuai hari ini?',checkText:'Pilih kondisi yang paling mendekati. Ini bukan diagnosis. Cari bantuan segera bila terasa gawat.',
             checkButtons:['Sesak berat, nyeri dada, bibir kebiruan, atau bingung','Lebih sesak, lebih bengkak, tidak bisa berbaring, atau berat badan naik mendadak','Tidak ada keluhan baru; kondisi seperti biasanya'],
             checkResults:['Ini mungkin tanda bahaya. Hubungi layanan darurat atau segera ke IGD. Jangan menyetir sendiri.','Hubungi tim perawatan atau apoteker hari ini. Jangan mengubah obat sendiri.','Minum obat sesuai petunjuk dan pantau berat badan, napas, serta bengkak. Periksa kembali bila ada perubahan.'],
-            lookupTitle:'Apa yang ingin diperiksa?',lookupText:'Pilih untuk membuka fungsi pencarian yang sudah ada.',meds:'Periksa obat',diet:'Periksa makanan',savedTitle:'Data sebelumnya telah dimuat',updated:'Terakhir diperbarui: ',inherited:'Menggunakan data yang tersimpan di perangkat ini',edit:'Ubah data saya',showResult:'Lihat hasil ginjal',finish:'Selesai — tampilkan hasil',cancel:'Sembunyikan sementara',incomplete:'Lengkapi data dasar untuk menampilkan matriks CKD dan kartu risiko.',profileLabels:{sex:'Jenis kelamin',dm:'Diabetes',hf:'Gagal jantung'}
+            lookupTitle:'Apa yang ingin diperiksa?',lookupText:'Pilih untuk membuka fungsi pencarian yang sudah ada.',meds:'Periksa obat',diet:'Periksa makanan',savedTitle:'Data sebelumnya telah dimuat',updated:'Terakhir diperbarui: ',inherited:'Menggunakan data yang tersimpan di perangkat ini',edit:'Ubah data saya',showResult:'Lihat hasil ginjal',finish:'Selesai — tampilkan hasil',cancel:'Sembunyikan sementara',incomplete:'Lengkapi data dasar untuk menampilkan matriks CKD dan kartu risiko.',ageUnit:'tahun',profileLabels:{sex:'Jenis kelamin',dm:'Diabetes',hf:'Gagal jantung'}
         },
         vi: {
             welcomeTitle:'Hôm nay bạn có thấy không khỏe không?',welcomeText:'Dùng kiểm tra nhanh khi có triệu chứng mới. Dùng menu dưới để tra thuốc và thực phẩm.',
@@ -52,7 +52,7 @@
             close:'Quay lại lựa chọn chính',checkTitle:'Tình trạng nào gần nhất hôm nay?',checkText:'Chọn mục gần nhất. Đây không phải chẩn đoán. Hãy tìm trợ giúp ngay nếu cảm thấy nguy cấp.',
             checkButtons:['Khó thở nặng, đau ngực, môi tím hoặc lú lẫn','Khó thở hơn, phù nhiều hơn, không nằm được hoặc tăng cân đột ngột','Không có triệu chứng mới; gần giống ngày thường'],
             checkResults:['Đây có thể là dấu hiệu cấp cứu. Hãy gọi cấp cứu hoặc đến khoa cấp cứu ngay. Không tự lái xe.','Hãy liên hệ đội ngũ chăm sóc hoặc dược sĩ trong hôm nay. Không tự ý thay đổi thuốc.','Tiếp tục dùng thuốc theo hướng dẫn và theo dõi cân nặng, hô hấp, phù. Đánh giá lại nếu có thay đổi.'],
-            lookupTitle:'Bạn muốn tra cứu gì?',lookupText:'Chọn để mở chức năng tra cứu hiện có.',meds:'Tra thuốc',diet:'Tra thực phẩm',savedTitle:'Đã tải thông tin lần trước',updated:'Cập nhật lần cuối: ',inherited:'Đang dùng dữ liệu đã lưu trên thiết bị này',edit:'Sửa thông tin',showResult:'Xem kết quả thận',finish:'Hoàn tất — xem kết quả',cancel:'Tạm ẩn',incomplete:'Hãy hoàn tất thông tin cơ bản để xem ma trận CKD và thẻ nguy cơ.',profileLabels:{sex:'Giới tính',dm:'Tiểu đường',hf:'Suy tim'}
+            lookupTitle:'Bạn muốn tra cứu gì?',lookupText:'Chọn để mở chức năng tra cứu hiện có.',meds:'Tra thuốc',diet:'Tra thực phẩm',savedTitle:'Đã tải thông tin lần trước',updated:'Cập nhật lần cuối: ',inherited:'Đang dùng dữ liệu đã lưu trên thiết bị này',edit:'Sửa thông tin',showResult:'Xem kết quả thận',finish:'Hoàn tất — xem kết quả',cancel:'Tạm ẩn',incomplete:'Hãy hoàn tất thông tin cơ bản để xem ma trận CKD và thẻ nguy cơ.',ageUnit:'tuổi',profileLabels:{sex:'Giới tính',dm:'Tiểu đường',hf:'Suy tim'}
         }
     };
 
@@ -96,7 +96,7 @@
 
     function profileDescription() {
         const items = [
-            selectedText('kfre-age'),
+            (inputValue('kfre-age') ? inputValue('kfre-age') + ' ' + (t.ageUnit || '') : ''),
             selectedText('kfre-egfr'),
             'UACR ' + ({'10':'A1','150':'A2','500':'A3'}[inputValue('kfre-uacr')] || ''),
             t.profileLabels.dm + '：' + selectedText('kfre-dm'),
