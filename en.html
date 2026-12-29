@@ -272,7 +272,10 @@
                 </button>
             </div>
 
-            <div class="input-group"><label for="kfre-age">1. Age (years)</label><input type="number" id="kfre-age" min="18" max="100" step="1" inputmode="numeric" placeholder="Enter age, e.g. 65" oninput="updateAllRisks()"><span class="field-help">Enter your actual age for risk estimation.</span></div>
+            <div style="display:flex; gap:12px;">
+            <div style="flex:1; min-width:0;"><div class="input-group"><label for="kfre-age">1. Age (years)</label><input type="number" id="kfre-age" min="18" max="100" step="1" inputmode="numeric" placeholder="e.g. 65" oninput="updateAllRisks()"></div></div>
+            <div style="flex:1; min-width:0;"><div class="input-group"><label for="body-weight">Weight (kg)</label><input type="number" id="body-weight" min="20" max="300" step="0.1" inputmode="decimal" placeholder="e.g. 60" oninput="updateAllRisks()"></div></div>
+            </div>
 
             <div class="input-group"><label>2. Gender</label>
                 <div class="option-group" id="group-sex">
@@ -281,11 +284,10 @@
                 </div>
                 <input type="hidden" id="kfre-sex" onchange="updateAllRisks()">
             </div>
-            <div class="input-group"><label for="body-weight">3. Weight (kg)</label><input type="number" id="body-weight" min="20" max="300" step="0.1" inputmode="decimal" placeholder="Enter weight, e.g. 60" oninput="updateAllRisks()"><span class="field-help">Used to calculate daily protein target (g).</span></div>
             
             <div class="input-group">
                 <label>
-                    4. eGFR 
+                    3. eGFR 
                     <span class="help-icon" onclick="showHelp('egfr')">?</span>
                 </label>
                 <div class="select-wrapper"><select id="kfre-egfr" onchange="updateAllRisks()">
@@ -296,7 +298,7 @@
 
             <div class="input-group">
                 <label>
-                    5. Urine Protein (UACR)
+                    4. Urine Protein (UACR)
                     <span class="help-icon" onclick="showHelp('uacr')">?</span>
                 </label>
                 <div class="option-group" id="group-uacr">
@@ -308,7 +310,7 @@
                 <span class="field-help">Choose the A1, A2 or A3 category from the laboratory report.</span>
             </div>
 
-            <div class="input-group"><label>6. Diabetes (DM)</label>
+            <div class="input-group"><label>5. Diabetes (DM)</label>
                 <div class="option-group" id="group-dm">
                     <div class="option-btn" onclick="setOption('kfre-dm', '0', this)">No</div>
                     <div class="option-btn" onclick="setOption('kfre-dm', '1', this)">Yes</div>
@@ -316,7 +318,7 @@
                 <input type="hidden" id="kfre-dm" value="" onchange="updateAllRisks()">
             </div>
 
-            <div class="input-group"><label>7. Heart Failure (HF)</label>
+            <div class="input-group"><label>6. Heart Failure (HF)</label>
                 <div class="option-group" id="group-hf">
                     <div class="option-btn" onclick="setOption('kfre-hf', '0', this); checkHFSymptoms(false);">No</div>
                     <div class="option-btn" onclick="setOption('kfre-hf', '1', this); checkHFSymptoms(true);">Yes</div>
